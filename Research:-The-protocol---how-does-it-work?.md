@@ -3,7 +3,7 @@ In this research document, we are going to explore the protocol that The insulin
 
 OpenAPS is a project that focusses on the communication with insulin pumps. The insulin pump of interest has a security hole (only on the older firmware versions) that, when exploited, makes it possible to send commands to the insulin pump. This ranges from requesting its name to setting the current insulin value. 
 
-We are aiming to abuse this old vulnerability to ease the life of diabetes type 1 patients. By using this vilnerability, we should (as OpenAPS does) detect when the insulin level should be adjusted, and adaptivly do so during the day. 
+We are aiming to abuse this old vulnerability to ease the life of diabetes type 1 patients. By using this vulnerability, we should (as OpenAPS does) detect when the insulin level should be adjusted, and adaptively do so during the day. 
 
 
 # Our main question: How does it work
