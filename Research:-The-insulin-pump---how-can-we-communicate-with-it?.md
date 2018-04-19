@@ -16,6 +16,24 @@ We are going to explore these sub questions one by one, and afterwards, we'll co
 
 ## Bits, bit rates and modulation: how does the protocol work on a hardware level
 To get to know how the hardware layer of the protocol works, we need to look at the existing reverse engineering samples and recordings.
+
+The tools that I've used for this part of our research are:
+  * insulin pump (connected with OpenAPS)
+  * An RTLSDR Usb stick (more info can be found [here](https://www.rtl-sdr.com/about-rtl-sdr/))
+  * SDR# (tool for use with the RTLSDR stick)
+  * A telescopic antenna
+  * Audacity
+  * Calculator
+  * ESP32 processor
+  * RFM69HCW radio
+
+The RTLSDR is a 'software define radio', which can be set to any frequency (within the possible range). This includes the FM radio bands, but also others like 433MHz. SD# Shows the activity on the specified frequency.
+
+As a starting point, I recorded an example packet with the RTLSDR. According to the insulin pump's owner, it operated at 868MHz (medical band). And to no surprise, at the specified time (every 5 minutes) activity was to be seen in SDR#. I've recorded some of the data for use when the pump isn't near.
+
+The recordings are standard wav files, which can be opened in Audacity.
+TODO: link a screenshot 
+
 ## Application layer: what does a packet look like
 
 ## Conversations: how to hold a conversation with the pump
