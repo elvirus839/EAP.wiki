@@ -27,12 +27,23 @@ The tools that I've used for this part of our research are:
   * ESP32 processor
   * RFM69HCW radio
 
-The RTLSDR is a 'software define radio', which can be set to any frequency (within the possible range). This includes the FM radio bands, but also others like 433MHz. SD# Shows the activity on the specified frequency.
+The RTLSDR is a 'software define radio', which can be set to any frequency (within the possible range). This includes the FM radio bands, but also others like 433MHz. SDR# Shows the activity on the specified frequency.
 
 As a starting point, I recorded an example packet with the RTLSDR. According to the insulin pump's owner, it operated at 868MHz (medical band). And to no surprise, at the specified time (every 5 minutes) activity was to be seen in SDR#. I've recorded some of the data for use when the pump isn't near.
 
 The recordings are standard wav files, which can be opened in Audacity.
-TODO: link a screenshot 
+[[/media/audacity_screenshot1.PNG|audacity screenshot 1]]
+
+As seen in the image, the data is modulated as *AM*. As explained [here](https://www.diffen.com/difference/AM_vs_FM), Amplitude modulation makes use of the 'loudness' of the signal.
+This means that a silent period is interpreted as a *0*, and a loud signal as a *1*. This is different from *FM*. Frequency Modulation makes use of the oscillation speed of the signal.
+As the name implies, it changes the signal frequency. A high pitched noise is interpreted as a *1*, lower frequencies as a *0*.
+
+Apart from the fact that the signal has 'spaces' inbetween a lot of the bits can mean two things:
+  * The bits are indeed 101010
+  * The data is so called *Manchester encoded*
+
+  According to [this](http://www.erg.abdn.ac.uk/users/gorry/course/phy-pages/man.html) website, manchester encoding is a way of embedding the clock signal (data speed) in the data itself.
+  a *1* is not simply a *high* signal, but a transition from high to low. For a *0* the opposite.
 
 ## Application layer: what does a packet look like
 
