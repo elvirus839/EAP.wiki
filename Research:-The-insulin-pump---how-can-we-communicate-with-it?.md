@@ -1,3 +1,9 @@
+## Version history
+```
+20-05-2018; 0.1a; Added version history
+
+```
+
 # Introduction
 In this research document, we are going to explore the protocol that The insulin pumps are using. Since the project is based on the OpenAPS project (which does the same thing, but on Linux) We will be using that as one of our main sources of information.
 
